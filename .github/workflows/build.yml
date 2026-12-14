@@ -34,7 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Enable HTTP access for mobile bundle
         working-directory: TauriTavern-2.5.1-original-source
-        run: ./scripts/ci/configure-mobile-http.sh enable ios
+        run: bash ./scripts/ci/configure-mobile-http.sh enable ios
       - name: Build iOS unsigned
         working-directory: TauriTavern-2.5.1-original-source/src-tauri/crates/tauritavern
         env:

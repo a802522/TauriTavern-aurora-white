@@ -17,7 +17,7 @@ jobs:
       - name: Reassemble and verify source zip
         run: |
           cat source/part-* > src.zip
-          echo "98986d9e0aa442d770e2df6e459b8dc4464bdc6513cfbdca51c081dddaadeb15  src.zip" | shasum -a 256 -c -
+          echo "ef841d7c46896125f39d907eb0f8f591f8f102b0119adc1451268465e7388088  src.zip" | shasum -a 256 -c -
           unzip -q src.zip
           find TauriTavern-2.5.1-original-source -name "*.sh" -exec chmod +x {} +
           echo "confirm-modules-purge=false" >> TauriTavern-2.5.1-original-source/.npmrc

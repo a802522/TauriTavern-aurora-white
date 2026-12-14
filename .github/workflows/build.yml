@@ -21,6 +21,7 @@ jobs:
           unzip -q src.zip
           find TauriTavern-2.5.1-original-source -name "*.sh" -exec chmod +x {} +
           echo "confirm-modules-purge=false" >> TauriTavern-2.5.1-original-source/.npmrc
+          echo "verifyDepsBeforeRun: false" >> TauriTavern-2.5.1-original-source/pnpm-workspace.yaml
           ls
       - uses: pnpm/setup@v2
         with:

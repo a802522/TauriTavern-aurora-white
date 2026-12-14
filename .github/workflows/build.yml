@@ -39,6 +39,7 @@ jobs:
       - name: Build iOS unsigned
         working-directory: TauriTavern-2.5.1-original-source/src-tauri/crates/tauritavern
         env:
+          CI: "true"
           TAURITAVERN_IOS_POLICY_PROFILE: full
           TAURITAVERN_BUILD_BRANCH: main
         run: node ../../../scripts/tauri-app.mjs --prepare-frontend ios build --no-sign --verbose

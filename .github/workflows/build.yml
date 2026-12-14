@@ -30,6 +30,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
+      - name: Configure pnpm
+        run: pnpm config set --global confirm-modules-purge false
       - name: pnpm install
         working-directory: TauriTavern-2.5.1-original-source
         run: pnpm install --frozen-lockfile

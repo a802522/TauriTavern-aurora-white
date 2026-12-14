@@ -20,6 +20,7 @@ jobs:
           echo "e28faed7f5c21b8b88179d608e91e423518bab6c68adb04dbf1105a2d43323f9  src.zip" | shasum -a 256 -c -
           unzip -q src.zip
           find TauriTavern-2.5.1-original-source -name "*.sh" -exec chmod +x {} +
+          echo "confirm-modules-purge=false" >> TauriTavern-2.5.1-original-source/.npmrc
           ls
       - uses: pnpm/setup@v2
         with:
@@ -30,8 +31,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
-      - name: Configure pnpm
-        run: pnpm config set --global confirm-modules-purge false
       - name: pnpm install
         working-directory: TauriTavern-2.5.1-original-source
         run: pnpm install --frozen-lockfile

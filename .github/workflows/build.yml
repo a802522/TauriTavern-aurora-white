@@ -17,7 +17,7 @@ jobs:
       - name: Reassemble and verify source zip
         run: |
           cat source/part-* > src.zip
-          echo "dc6e786557aea13a62478e4c43f05b548d143cfc73a45f7a32884dba580ead97  src.zip" | shasum -a 256 -c -
+          echo "182160c7c170728f215d19f8f54d7e76e2f2445d899cd8d64005671f404b0931  src.zip" | shasum -a 256 -c -
           unzip -q src.zip
           find TauriTavern-2.5.1-original-source -name "*.sh" -exec chmod +x {} +
           echo "confirm-modules-purge=false" >> TauriTavern-2.5.1-original-source/.npmrc
@@ -52,13 +52,13 @@ jobs:
           APP=$(find TauriTavern-2.5.1-original-source/src-tauri -name "*.app" -type d | head -1)
           if [ -z "$APP" ]; then echo "no .app found"; find TauriTavern-2.5.1-original-source -name "*.ipa" -print; exit 1; fi
           echo "APP=$APP"
-          rm -rf Payload TauriTavern-2.5.1-Gemini-R6-unsigned.ipa
+          rm -rf Payload TauriTavern-2.5.1-Gemini-R7-unsigned.ipa
           mkdir Payload
           cp -R "$APP" Payload/
-          zip -qry TauriTavern-2.5.1-Gemini-R6-unsigned.ipa Payload
-          ls -lh TauriTavern-2.5.1-Gemini-R6-unsigned.ipa
+          zip -qry TauriTavern-2.5.1-Gemini-R7-unsigned.ipa Payload
+          ls -lh TauriTavern-2.5.1-Gemini-R7-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: TauriTavern-unsigned-ipa
-          path: TauriTavern-2.5.1-Gemini-R6-unsigned.ipa
+          path: TauriTavern-2.5.1-Gemini-R7-unsigned.ipa
           retention-days: 30
